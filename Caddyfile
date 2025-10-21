@@ -1,0 +1,37 @@
+{
+    email sudharsan6565@gmail.com
+}
+
+gs.maveriq.in {
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer"
+        Content-Security-Policy "default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    }
+    reverse_proxy oauth2:4180
+}
+
+lab.maveriq.in {
+  reverse_proxy ghostserve-lab:8888
+
+  header {
+    # remove any upstream/global CSP first
+    -Content-Security-Policy
+
+    # JupyterLab-friendly CSP (scoped to lab only)
+    Content-Security-Policy "
+      default-src 'self' blob: data: https:;
+      script-src  'self' 'unsafe-eval' 'unsafe-inline' blob:;
+      style-src   'self' 'unsafe-inline';
+      img-src     'self' data: blob: https:;
+      connect-src 'self' https: ws: wss:;
+      font-src    'self' data:;
+      worker-src  'self' blob:;
+      base-uri    'self';
+      frame-ancestors 'self';
+    "
+  }
+}

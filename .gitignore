@@ -1,0 +1,10 @@
+.env
+*.env
+caddy_data/
+caddy_config/
+lab/work/
+notebooks/
+models/
+__pycache__/
+*.pyc
+*.log

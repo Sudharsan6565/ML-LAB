@@ -1,0 +1,6 @@
+services:
+  oauth2:
+    environment:
+      - OAUTH2_PROXY_COOKIE_NAME=_oauth2_sso
+      - OAUTH2_PROXY_COOKIE_DOMAIN=.maveriq.in
+      - OAUTH2_PROXY_WHITELIST_DOMAIN=.maveriq.in

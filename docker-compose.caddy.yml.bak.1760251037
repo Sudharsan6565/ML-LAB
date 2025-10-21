@@ -1,0 +1,11 @@
+services:
+  caddy:
+    environment:
+      - ACME_AGREE=true
+      - CADDY_EMAIL=sudharsan6565@gmail.com
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  caddy_data:
+  caddy_config:

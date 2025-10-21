@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ghostserve</title>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iI2ZmZiIvPjxnIGZpbGw9IiMxYTE5MjgiPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjEyIi8+PC9nPjwvc3ZnPg==" />
+    <link rel="preload" href="/app.js" as="script" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">ghostserve</div>
+      <div class="grow"></div>
+      <div class="pill" id="tokState">no token</div>
+      <div class="sep"></div>
+      <a class="btn" href="https://lab.maveriq.in" target="_self">🔬 Launch Lab</a>
+      <div class="sep"></div>
+      <span class="host" id="dom"></span>
+      <div class="sep"></div>
+      <a class="btn subtle" href="/oauth2/sign_out?rd=/">Sign out</a>
+    </header>
+
+    <main class="wrap">
+      <!-- API token -->
+      <section class="card">
+        <h2>API token (Bearer)</h2>
+        <p>Set the token used for <code>/api/predict/*</code> requests:</p>
+        <div class="row">
+          <input id="apiToken" placeholder="e.g. secret123" />
+          <button id="saveTok" class="btn">Save</button>
+        </div>
+      </section>
+
+      <!-- Health & models -->
+      <section class="card">
+        <h2>Health & Models</h2>
+        <div class="row">
+          <button id="btnHealth" class="btn">/api/healthz</button>
+          <button id="btnReady" class="btn">/api/readyz</button>
+          <button id="btnModels" class="btn">/api/models</button>
+        </div>
+        <pre id="healthOut" class="pre"></pre>
+      </section>
+
+      <!-- Predict -->
+      <section class="card">
+        <h2>Predict</h2>
+        <div class="row">
+          <label>Model</label>
+          <select id="modelSel"></select>
+          <button id="btnRun" class="btn">Run</button>
+        </div>
+        <label>Payload (JSON)</label>
+        <textarea id="payload" rows="6">[5.1, 3.5, 1.4, 0.2]</textarea>
+        <pre id="predOut" class="pre"></pre>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

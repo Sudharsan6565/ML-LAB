@@ -1,0 +1,14 @@
+services:
+  api:
+    volumes:
+      - ./models:/app/models:ro
+      - ./dashboard:/app/dashboard:ro
+
+  lab:
+    image: jupyter/minimal-notebook:python-3.11
+    container_name: ghostserve-lab
+    environment:
+      - JUPYTER_TOKEN=lab123
+    volumes:
+      - ./notebooks:/home/jovyan/work
+    networks: [appnet]
